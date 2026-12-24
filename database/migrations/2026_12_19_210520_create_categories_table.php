@@ -13,10 +13,14 @@ return new class extends Migration
     {
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->unique();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->string('name');
             $table->string('description')->nullable();
-            $table->string('slug')->unique();
+            $table->string('slug');
             $table->timestamps();
+
+            $table->unique(['user_id', 'name']);
+            $table->unique(['user_id', 'slug']);
         });
     }
 
