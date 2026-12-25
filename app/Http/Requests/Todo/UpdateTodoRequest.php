@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateTodoRequest extends FormRequest
 {
@@ -12,7 +13,7 @@ class UpdateTodoRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +24,12 @@ class UpdateTodoRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'title'        => ['required', 'string', 'max:255'],
+            'description'  => ['nullable', 'string', 'max:255'],
+            'status'       => ['sometimes', 'in:pending,done'],
+            'priority'     => ['sometimes', 'in:low,medium,high'],
+            'due_date'     => ['nullable', 'date', 'after_or_equal:today'],
+            'category_id'  => ['required', Rule::exists('categories', 'id')->where('user_id', $this->user()->id), ]
         ];
     }
 }
