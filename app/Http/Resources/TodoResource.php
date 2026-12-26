@@ -17,11 +17,11 @@ class TodoResource extends JsonResource
         return [
             'id'   => $this->id,
             'title' => $this->title,
-            'description'   => $this?->description,
+            'description'   => $this->description,
             'status'        => $this->status,
             'priority'      => $this->priority,
-            'due_date'      => $this->due_date?->format('Y-M-D'),
-            'created_at' => $this->created_at,
+            'due_date'      => $this->due_date?->format('Y-m-d'),
+            'created_at' => $this->created_at?->toIso8601String(),
         ];
     }
 }
