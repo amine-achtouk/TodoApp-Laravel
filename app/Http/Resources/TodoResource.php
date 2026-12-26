@@ -14,6 +14,14 @@ class TodoResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'id'   => $this->id,
+            'title' => $this->title,
+            'description'   => $this?->description,
+            'status'        => $this->status,
+            'priority'      => $this->priority,
+            'due_date'      => $this->due_date?->format('Y-M-D'),
+            'created_at' => $this->created_at,
+        ];
     }
 }
