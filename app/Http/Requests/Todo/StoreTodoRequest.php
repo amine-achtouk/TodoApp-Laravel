@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\TodoPriority;
+use App\Enums\TodoStatus;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -26,8 +28,8 @@ class StoreTodoRequest extends FormRequest
         return [
             'title'        => ['required', 'string', 'max:255'],
             'description'  => ['nullable', 'string', 'max:255'],
-            'status'       => ['sometimes', 'in:pending,done'],
-            'priority'     => ['sometimes', 'in:low,medium,high'],
+            'status'       => ['sometimes', Rule::enum(TodoStatus::class)],
+            'priority'     => ['sometimes', Rule::enum(TodoPriority::class)],
             'due_date'     => ['nullable', 'date', 'after_or_equal:today'],
             'category_id'  => ['required', Rule::exists('categories', 'id')->where('user_id', $this->user()->id), ]
         ];
