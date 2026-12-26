@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Enums\TodoPriority;
+use App\Enums\TodoStatus;
 use Illuminate\Database\Eloquent\Model;
 
 class Todo extends Model
@@ -21,6 +23,8 @@ class Todo extends Model
     protected function casts(): array
     {
         return [
+            'status'   => TodoStatus::class,
+            'priority' => TodoPriority::class,
             'due_date' => 'date',
         ];
     }
