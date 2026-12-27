@@ -3,47 +3,64 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Todo\StoreTodoRequest;
+use App\Http\Requests\Todo\UpdateTodoRequest;
+use App\Http\Resources\TodoResource;
+use App\Models\Todo;
+use App\Services\TodoService;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Http\Request;
 
 class TodoController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function __construct(private TodoService $todoService) {}
+
+
+    public function index(Request $request)
     {
-        //
+        return TodoResource::collection($this->todoService->getAll($request->user()));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+
+    public function store(StoreTodoRequest $storeTodoRequest)
     {
-        //
+        $todo = $this->todoService->create($storeTodoRequest->validated(), $storeTodoRequest->user());
+
+        return response()->json([
+            'message' => 'Todo created successfully.',
+            'data'    => new TodoResource($todo->load('category')),
+        ], 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+
+    public function show(Todo $todo)
     {
-        //
+        Gate::authorize('view', $todo);
+
+        return new TodoResource($todo->load('category'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+
+    public function update(UpdateTodoRequest $updateTodoRequest, Todo $todo)
     {
-        //
+        Gate::authorize('update', $todo);
+
+        $todo = $this->todoService->update($updateTodoRequest->validated(), $todo);
+
+        return response()->json([
+            'message' => 'Todo updated successfully.',
+            'data'    => new TodoResource($todo->load('category')),
+        ], 200);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+
+    public function destroy(Todo $todo)
     {
-        //
+        Gate::authorize('delete', $todo);
+        $this->todoService->delete($todo);
+
+        return response()->json([
+            'message' => 'Todo deleted successfully.',
+        ], 200);
     }
 }
