@@ -9,9 +9,9 @@ class TodoService
 {
     public function getAll(User $user)
     {
-        $qeury = $user->isAdmin() ? Todo::query() : $user->todos();
+        $query = $user->isAdmin() ? Todo::query() : $user->todos();
 
-        return $qeury->latest()->paginate(12);
+        return $query->latest()->paginate(12);
     }
 
     public function create(array $data, User $user)
