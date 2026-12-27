@@ -2,8 +2,11 @@
 
 namespace App\Http\Requests\Index;
 
+use App\Enums\TodoPriority;
+use App\Enums\TodoStatus;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class IndexTodoRequest extends FormRequest
 {
@@ -23,8 +26,10 @@ class IndexTodoRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'status'    => ['nullable', Rule::enum(TodoStatus::class)],
+            'priority'  => ['nullable', Rule::enum(TodoPriority::class)],
             'search'    => ['nullable', 'string', 'max:100'],
-            'page'      => ['nullable', 'integer', 'max:1' ]
+            'page'      => ['nullable', 'integer', 'min:1' ]
         ];
     }
 }

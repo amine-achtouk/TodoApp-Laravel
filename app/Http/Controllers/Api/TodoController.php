@@ -3,22 +3,22 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Index\IndexTodoRequest;
 use App\Http\Requests\Todo\StoreTodoRequest;
 use App\Http\Requests\Todo\UpdateTodoRequest;
 use App\Http\Resources\TodoResource;
 use App\Models\Todo;
 use App\Services\TodoService;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Http\Request;
 
 class TodoController extends Controller
 {
     public function __construct(private TodoService $todoService) {}
 
 
-    public function index(Request $request)
+    public function index(IndexTodoRequest $request)
     {
-        return TodoResource::collection($this->todoService->getAll($request->user()));
+        return TodoResource::collection($this->todoService->getAll($request->user(), $request->validated()));
     }
 
 
