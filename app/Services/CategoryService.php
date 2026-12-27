@@ -9,12 +9,15 @@ use Illuminate\Support\Str;
 
 class CategoryService
 {
-    public function getAll(User $user)
+    public function getAll(User $user, array $filters = [])
     {
 
         $query = $user->isAdmin() ? Category::query() : $user->categories();
 
-        return $query->latest()->paginate(12);
+        return $query
+        ->when($filters['search'] ?? null,
+            fn ($q, $search) => $q->where('name', 'like', "%{$search}%"))
+        ->latest()->latest('id')->paginate(12)->withQueryString();
 
     }
 
@@ -28,7 +31,9 @@ class CategoryService
 
     public function update(array $data, Category $category)
     {
-        $data['slug'] = Str::slug($data['name']);
+        if (isset($data['name'])) {
+            $data['slug'] = Str::slug($data['name']);
+        }
 
         $category->update($data);
 

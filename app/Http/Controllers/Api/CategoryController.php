@@ -5,10 +5,12 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Category\StoreCategoryRequest;
 use App\Http\Requests\Category\UpdateCategoryRequest;
+use App\Http\Requests\Index\IndexCategoryRequest;
 use App\Http\Resources\CategoryResource;
 use App\Models\Category;
 use App\Services\CategoryService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class CategoryController extends Controller
 {
@@ -18,9 +20,9 @@ class CategoryController extends Controller
 
 
 
-    public function index(Request $request)
+    public function index(IndexCategoryRequest $request)
     {
-        return CategoryResource::collection($this->categoryService->getAll($request->user()));
+        return CategoryResource::collection($this->categoryService->getAll($request->user(), $request->validated()));
     }
 
 
@@ -39,6 +41,7 @@ class CategoryController extends Controller
 
     public function show(Category $category)
     {
+        Gate::authorize('view', $category);
         return new CategoryResource($category);
     }
 
@@ -46,6 +49,7 @@ class CategoryController extends Controller
 
     public function update(UpdateCategoryRequest $updateCategoryRequest, Category $category)
     {
+        Gate::authorize('update', $category);
         $category = $this->categoryService->update($updateCategoryRequest->validated(), $category);
 
         return response()->json([
@@ -58,6 +62,7 @@ class CategoryController extends Controller
 
     public function destroy(Category $category)
     {
+        Gate::authorize('delete', $category);
         $this->categoryService->delete($category);
 
         return response()->json(['message' => 'Category deleted successfully'], 200);
