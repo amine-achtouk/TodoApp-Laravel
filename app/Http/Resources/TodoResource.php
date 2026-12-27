@@ -15,13 +15,14 @@ class TodoResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'   => $this->id,
-            'title' => $this->title,
+            'id'            => $this->id,
+            'title'         => $this->title,
             'description'   => $this->description,
             'status'        => $this->status,
             'priority'      => $this->priority,
             'due_date'      => $this->due_date?->format('Y-m-d'),
-            'created_at' => $this->created_at?->toIso8601String(),
+            'category'      => new CategoryResource($this->whenLoaded('cayegory')),
+            'created_at'    => $this->created_at?->toIso8601String(),
         ];
     }
 }
