@@ -9,6 +9,12 @@ use Illuminate\Support\Str;
 
 class CategoryService
 {
+
+    private function generateSlug(string $name) {
+        return Str::slug($name) . '-' . Str::lower(Str::random(5));
+    }
+
+
     public function getAll(User $user, array $filters = [])
     {
 
@@ -24,7 +30,7 @@ class CategoryService
 
     public function create(array $data, User $user)
     {
-        $data['slug'] = Str::slug($data['name']);
+        $data['slug'] = $this->generateSlug($data['name']);
 
         return $user->categories()->create($data);
     }
@@ -32,7 +38,7 @@ class CategoryService
     public function update(array $data, Category $category)
     {
         if (isset($data['name'])) {
-            $data['slug'] = Str::slug($data['name']);
+            $data['slug'] = $this->generateSlug($data['name']);
         }
 
         $category->update($data);
