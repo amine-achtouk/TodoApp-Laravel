@@ -53,4 +53,14 @@ class AuthTest extends TestCase
         $response->assertUnprocessable()
             ->assertJsonValidationErrors('email');
     }
+
+    public function test_user_can_logout(): void
+    {
+        $user = User::factory()->create();
+        $token = $user->createToken('auth_token')->plainTextToken;
+
+        $this->withToken($token)->postJson('/api/v1/logout')->assertOk();
+
+        $this->assertDatabaseCount('personal_access_tokens', 0);
+    }
 }
