@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Admin;
 
+use App\Http\Resources\CategoryResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -22,6 +23,7 @@ class UserResource extends JsonResource
             'role'              => $this->role,
             'categories_count'  => $this->whenCounted('categories'),
             'todos_count'       => $this->whenCounted('todos'),
+            'categories'        => CategoryResource::collection($this->whenLoaded('categories')),
             'created_at'        => $this->created_at?->toIso8601String(),
         ];
     }

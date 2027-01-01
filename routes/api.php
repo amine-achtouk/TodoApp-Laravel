@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Api\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Api\Admin\DashboardController;
 use App\Http\Controllers\Api\Admin\UserController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
@@ -24,6 +26,9 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::prefix('admin')->group(function (){
     Route::middleware(['auth:sanctum', 'admin'])->group(function () {
         Route::get('/users', [UserController::class, 'index']);
+        Route::get('/users/{user}', [UserController::class, 'show']);
+        Route::get('/categories/{category}/todos', [AdminCategoryController::class, 'todos']);
+        Route::get('/stats', [DashboardController::class, 'getStats']);
     });
 });
 

@@ -22,4 +22,10 @@ class UserService
             ->paginate(12)
             ->withQueryString();
     }
+
+    public function getOneUser (User $user)
+    {
+        return $user->load(['categories' => fn ($q) => $q->withCount('todos')])
+        ->loadCount(['categories', 'todos']);
+    }
 }
