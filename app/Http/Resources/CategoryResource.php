@@ -19,6 +19,7 @@ class CategoryResource extends JsonResource
             'name'          => $this->name,
             'description'   => $this->description,
             'slug'          => $this->slug,
+            'todos_count'   => $this->whenCounted('todos'),
             'created_at'    => $this->created_at?->toIso8601String(),
         ];
     }
