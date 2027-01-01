@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\Admin\UserController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\TodoController;
@@ -20,5 +21,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('todos', TodoController::class);
 });
 
+Route::prefix('admin')->group(function (){
+    Route::middleware(['auth:sanctum', 'admin'])->group(function () {
+        Route::get('/users', [UserController::class, 'index']);
+    });
+});
 
 });
